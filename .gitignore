@@ -3,6 +3,8 @@ node_modules/
 
 # Build output
 dist/
+app/dist/
+services/onboarding/dist/
 build/server-bundle/
 build/server-staging/
 build/node-bin/
@@ -30,3 +32,6 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# Disposable local Paperclip instance (pnpm paperclip:local)
+.local-paperclip/

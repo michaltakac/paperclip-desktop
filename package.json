@@ -28,20 +28,47 @@
     "dist": "pnpm build && pnpm prepare-server && pnpm build-ui && electron-builder",
     "dist:mac": "node scripts/release-macos-local.mjs",
     "dist:win": "pnpm build && pnpm prepare-server && pnpm build-ui && electron-builder --win --publish never",
-    "dist:linux": "pnpm build && pnpm prepare-server && pnpm build-ui && electron-builder --linux --publish never"
+    "dist:linux": "pnpm build && pnpm prepare-server && pnpm build-ui && electron-builder --linux --publish never",
+    "dev:premium": "node scripts/dev-premium.mjs",
+    "paperclip:local": "node scripts/dev-paperclip-local.mjs",
+    "onboarding:dev": "tsx services/onboarding/server.ts",
+    "onboarding:build": "tsc -p services/onboarding/tsconfig.json",
+    "test:onboarding": "pnpm build && pnpm onboarding:build && node --test test/onboarding-apply.test.mjs test/onboarding-pathways.test.mjs test/onboarding-roles.test.mjs test/onboarding-voice.test.mjs",
+    "premium:ui:dev": "vite --config app/vite.config.ts",
+    "premium:ui:build": "vite build --config app/vite.config.ts",
+    "build:premium": "tsc && pnpm onboarding:build && pnpm premium:ui:build"
   },
   "dependencies": {
     "electron-log": "^5.2.0",
     "electron-updater": "^6.3.0",
+    "three": "^0.184.0",
     "tree-kill": "^1.2.2"
   },
   "devDependencies": {
+    "@langchain/core": "^1.2.9",
+    "@langchain/langgraph": "^1.4.12",
+    "@langchain/openai": "^1.5.10",
     "@paperclipai/server": "2026.529.0",
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.184.1",
+    "@vitejs/plugin-react": "^4.3.4",
     "electron": "^41.5.0",
     "electron-builder": "^26.8.1",
-    "typescript": "^5.7.3"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reactflow": "^11.11.4",
+    "recharts": "^2.13.3",
+    "tsx": "^4.23.12",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11",
+    "zod": "^4.4.3"
   },
   "pnpm": {
+    "onlyBuiltDependencies": [
+      "sqlite3"
+    ],
     "overrides": {
       "@xmldom/xmldom": "0.8.13",
       "brace-expansion@1.1.12": "1.1.13",

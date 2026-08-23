@@ -129,6 +129,53 @@ test("preflight accepts redacted authenticated health with active Paperclip sess
   assert.equal(result.bootstrapInviteActive, true);
 });
 
+test("preflight accepts a private authenticated instance that reports exposure but withholds authReady", async () => {
+  const responses = [
+    jsonResponse(
+      {
+        status: "ok",
+        deploymentMode: "authenticated",
+        deploymentExposure: "private",
+        bootstrapStatus: "bootstrap_pending",
+        bootstrapInviteActive: false,
+      },
+      200,
+    ),
+    authRequiredResponse(),
+  ];
+
+  const result = await preflightRemoteConnection({
+    remoteUrl: "http://127.0.0.1:3200",
+    fetchImpl: async () => responses.shift(),
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.deploymentMode, "authenticated");
+  assert.equal(result.deploymentExposure, "private");
+  assert.equal(result.authReady, null);
+  assert.equal(result.sessionState, "signed_out");
+  assert.equal(result.bootstrapStatus, "bootstrap_pending");
+});
+
+test("the relaxed redacted shape stays closed to local_trusted", async () => {
+  const result = await preflightRemoteConnection({
+    remoteUrl: "http://127.0.0.1:3100",
+    fetchImpl: async () =>
+      jsonResponse(
+        {
+          status: "ok",
+          deploymentMode: "local_trusted",
+          deploymentExposure: "private",
+          bootstrapStatus: "ready",
+          bootstrapInviteActive: false,
+        },
+        200,
+      ),
+  });
+
+  assert.equal(result.ok, false);
+});
+
 test("preflight rejects redacted health with generic 401 session response", async () => {
   const responses = [
     jsonResponse(

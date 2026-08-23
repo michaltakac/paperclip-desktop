@@ -1,0 +1,8 @@
+{
+  "name": "@paperclip-desktop/onboarding-service",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Internal LangGraph setup-interview service. Never registered as a Paperclip agent.",
+  "main": "dist/server.js"
+}

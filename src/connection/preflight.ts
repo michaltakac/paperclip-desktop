@@ -283,12 +283,15 @@ function parseHealthPayload(body: unknown): ParsedHealthPayload | null {
   const status = typeof body.status === "string" ? body.status : null;
   const version = typeof body.version === "string" ? body.version : null;
   const hasFullHealthShape = deploymentExposure !== null && authReady !== null;
+  // Anonymous callers never receive `authReady`, and whether `deploymentExposure`
+  // is redacted alongside it depends on the deployment. Private instances report
+  // the exposure but still withhold the rest, so the shape is identified by the
+  // bootstrap fields rather than by what is missing around them.
   const hasRedactedAuthenticatedShape =
     status === "ok" &&
     deploymentMode === "authenticated" &&
     bootstrapStatus !== null &&
     bootstrapInviteActive !== null &&
-    deploymentExposure === null &&
     authReady === null;
 
   if (!status || !deploymentMode || (!hasFullHealthShape && !hasRedactedAuthenticatedShape)) {
